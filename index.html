@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IPA Kelas 7: Karakteristik & Klasifikasi Makhluk Hidup</title>
+    <style>
+        :root {
+            --primary: #10b981;
+            --primary-dark: #059669;
+            --secondary: #3b82f6;
+            --bg: #f0fdf4;
+            --card-bg: #ffffff;
+            --text: #1f2937;
+            --text-muted: #6b7280;
+            --border: #d1fae5;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding-bottom: 40px;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: white;
+            padding: 24px 16px;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 1.5rem;
+            margin-bottom: 6px;
+        }
+
+        header p {
+            font-size: 0.9rem;
+            opacity: 0.95;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 0 16px;
+        }
+
+        /* Navigasi Tab Responsif */
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            flex: 1;
+            min-width: 140px;
+            padding: 12px 16px;
+            border: 2px solid var(--primary);
+            background: white;
+            color: var(--primary-dark);
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.95rem;
+        }
+
+        .tab-btn.active, .tab-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .section {
+            display: none;
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 14px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: var(--primary-dark);
+            margin-bottom: 12px;
+            font-size: 1.3rem;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 8px;
+        }
+
+        .cp-box {
+            background: #ecfdf5;
+            border-left: 4px solid var(--primary);
+            padding: 12px;
+            margin-bottom: 18px;
+            font-size: 0.9rem;
+            border-radius: 0 8px 8px 0;
+        }
+
+        /* Grid Karakteristik */
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+            margin-top: 16px;
+        }
+
+        .char-card {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 16px;
+            cursor: pointer;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .char-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--primary);
+        }
+
+        .char-card h3 {
+            font-size: 1.05rem;
+            color: var(--primary-dark);
+            margin-bottom: 6px;
+        }
+
+        .char-detail {
+            display: none;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px dashed #cbd5e1;
+        }
+
+        .char-card.open .char-detail {
+            display: block;
+        }
+
+        /* Aktivitas Klasifikasi */
+        .organism-box {
+            background: #eff6ff;
+            border: 2px solid #bfdbfe;
+            border-radius: 12px;
+            padding: 18px;
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        .organism-emoji {
+            font-size: 3.5rem;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .organism-traits {
+            background: white;
+            padding: 10px;
+            border-radius: 8px;
+            display: inline-block;
+            margin: 10px 0;
+            font-size: 0.92rem;
+            border: 1px solid #dbeafe;
+        }
+
+        .kingdom-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .kingdom-btn {
+            padding: 12px;
+            border: 2px solid var(--secondary);
+            background: white;
+            color: var(--secondary);
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .kingdom-btn:hover {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .feedback-banner {
+            margin-top: 14px;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: bold;
+            display: none;
+        }
+
+        .feedback-success {
+            background: #d1fae5;
+            color: #065f46;
+            border: 1px solid #34d399;
+        }
+
+        .feedback-error {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #f87171;
+        }
+
+        /* Kuis & Form Google Workspace */
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 6px;
+            font-size: 0.92rem;
+        }
+
+        input[type="text"], select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .quiz-item {
+            margin-bottom: 18px;
+            padding: 14px;
+            background: #f8fafc;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .quiz-item p {
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .radio-label {
+            display: block;
+            font-weight: normal;
+            margin-bottom: 6px;
+            cursor: pointer;
+            padding: 6px 10px;
+            border-radius: 6px;
+        }
+
+        .radio-label:hover {
+            background: #e2e8f0;
+        }
+
+        .btn-action {
+            background: var(--primary-dark);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .btn-action:hover {
+            background: var(--primary);
+        }
+
+        .workspace-links {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 2px dashed #cbd5e1;
+        }
+
+        .btn-doc {
+            flex: 1;
+            text-align: center;
+            text-decoration: none;
+            background: #2563eb;
+            color: white;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .btn-sheet {
+            flex: 1;
+            text-align: center;
+            text-decoration: none;
+            background: #16a34a;
+            color: white;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🔬 IPA Kelas 7: Karakteristik & Klasifikasi Makhluk Hidup</h1>
+    <p>Media Pembelajaran Interaktif — Mengelompokkan Makhluk Hidup Berdasarkan Persamaan & Perbedaan Karakteristiknya</p>
+</header>
+
+<div class="container">
+    <div class="cp-box">
+        <strong>🎯 Capaian Pembelajaran:</strong> Peserta didik mampu mengelompokkan makhluk hidup berdasarkan persamaan dan perbedaan karakteristiknya.
+    </div>
+
+    <!-- Navigasi -->
+    <div class="tabs">
+        <button class="tab-btn active" onclick="openTab('tab1', this)">1. Ciri Makhluk Hidup</button>
+        <button class="tab-btn" onclick="openTab('tab2', this)">2. Lab Klasifikasi</button>
+        <button class="tab-btn" onclick="openTab('tab3', this)">3. Kuis & Kirim Hasil</button>
+    </div>
+
+    <!-- TAB 1: KARAKTERISTIK -->
+    <div id="tab1" class="section active">
+        <h2>🌱 8 Karakteristik Utama Makhluk Hidup</h2>
+        <p>Sentuh atau klik setiap kartu di bawah ini untuk melihat penjelasan dan perbedaannya dengan benda tak hidup:</p>
+        
+        <div class="grid-cards">
+            <div class="char-card" onclick="this.classList.toggle('open')">
+                <h3>1. Bernapas (Respirasi)</h3>
+                <small>Klik untuk detail ▼</small>
+                <div class="char-detail">Menghirup oksigen ($O_2$) untuk membakar makanan menjadi energi dan mengeluarkan karbon dioksida ($CO_2$). Tumbuhan bernapas melalui stomata dan lentisel.</div>
+            </div>
+            <div class="char-card" onclick="this.classList.toggle('open')">
+                <h3>2. Memerlukan Nutrisi</h3>
+                <small>Klik untuk detail ▼</small>
+                <div class="char-detail"><strong>Autotrof:</strong> Membuat makanan sendiri lewat fotosintesis (tumbuhan).<br><strong>Heterotrof:</strong> Memakan organisme lain (hewan, jamur, manusia).</div>
+            </div>
+            <div class="char-card" onclick="this.classList.toggle('open')">
+                <h3>3. Bergerak</h3>
+                <small>Klik untuk detail ▼</small>
+                <div class="char-detail">Hewan bergerak aktif (berpindah tempat). Tumbuhan bergerak pasif mengikuti rangsang, seperti ujung batang menuju cahaya matahari.</div>
+            </div>
+            <div class="char-card" onclick="this.classList.toggle('open')">
+                <h3>4. Peka Terhadap Rangsang</h3>
+                <small>Klik untuk detail ▼</small>
+                <div class="char-detail">Kemampuan menanggapi perubahan lingkungan (iritabilitas). Contoh: daun putri malu mengatup saat disentuh.</div>
+            </div>
+            <div class="char-card" onclick="this.classList.toggle('open')">
+                <h3>5. Tumbuh dan Berkembang</h3>
+                <small>Klik untuk detail ▼</small>
+                <div class="char-detail"><strong>Tumbuh:</strong> Bertambah ukuran/tinggi (irreversible).<br><strong>Berkembang:</strong> Proses menuju kedewasaan fungsi organ.</div>
+            </div>
+            <div class="char-card" onclick="this.classList.toggle('open')">
+                <h3>6. Berkembang Biak</h3>
+                <small>Klik untuk detail ▼</small>
+                <div class="char-detail">Bereproduksi secara generatif (kawin) atau vegetatif (tak kawin) untuk melestarikan jenisnya agar tidak punah.</div>
+            </div>
+            <div class="char-card" onclick="this.classList.toggle('open')">
+                <h3>7. Mengeluarkan Zat Sisa</h3>
+                <small>Klik untuk detail ▼</small>
+                <div class="char-detail">Ekskresi membuang zat sisa metabolisme yang beracun (keringat, urine, uap air) agar tubuh tetap seimbang.</div>
+            </div>
+            <div class="char-card" onclick="this.classList.toggle('open')">
+                <h3>8. Beradaptasi</h3>
+                <small>Klik untuk detail ▼</small>
+                <div class="char-detail">Menyesuaikan diri terhadap lingkungan (morfologi, fisiologi, tingkah laku). Contoh: kaktus memiliki daun berbentuk duri.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB 2: SIMULASI KLASIFIKASI -->
+    <div id="tab2" class="section">
+        <h2>🧬 Lab Klasifikasi 5 Kingdom</h2>
+        <p>Amati ciri-ciri organisme berikut, lalu kelompokkan ke dalam Kingdom yang tepat berdasarkan persamaan dan perbedaannya!</p>
+
+        <div class="organism-box">
+            <span id="org-progress" style="font-size: 0.85rem; color: var(--secondary); font-weight: bold;">Organisme 1 dari 5</span>
+            <span class="organism-emoji" id="org-emoji">🍄</span>
+            <h3 id="org-name">Jamur Tiram (Pleurotus ostreatus)</h3>
+            <div class="organism-traits" id="org-traits">
+                <strong>Ciri-ciri:</strong> Eukariotik, memiliki dinding sel dari zat kitin, tidak berklorofil (heterotrof saprofit), tubuh tersusun atas benang hifa.
+            </div>
+
+            <p style="font-weight: bold; margin-top: 8px;">Termasuk Kingdom manakah organisme ini?</p>
+            <div class="kingdom-options">
+                <button class="kingdom-btn" onclick="checkClassification('Monera')">Monera</button>
+                <button class="kingdom-btn" onclick="checkClassification('Protista')">Protista</button>
+                <button class="kingdom-btn" onclick="checkClassification('Fungi')">Fungi</button>
+                <button class="kingdom-btn" onclick="checkClassification('Plantae')">Plantae</button>
+                <button class="kingdom-btn" onclick="checkClassification('Animalia')">Animalia</button>
+            </div>
+
+            <div id="class-feedback" class="feedback-banner"></div>
+            <button id="next-org-btn" class="btn-action" style="display:none; max-width: 250px; margin: 12px auto 0;" onclick="nextOrganism()">Organisme Berikutnya ➔</button>
+        </div>
+    </div>
+
+    <!-- TAB 3: KUIS & INTEGRASI GOOGLE WORKSPACE -->
+    <div id="tab3" class="section">
+        <h2>📝 Evaluasi & Pengiriman ke Google Spreadsheet</h2>
+        <p>Isi identitasmu, kerjakan kuis singkat di bawah ini, lalu kirim hasilnya ke rekap nilai guru.</p>
+
+        <div class="form-group" style="margin-top: 14px;">
+            <label for="student-name">Nama Lengkap Siswa:</label>
+            <input type="text" id="student-name" placeholder="Contoh: Budi Santoso">
+        </div>
+        <div class="form-group">
+            <label for="student-class">Kelas:</label>
+            <select id="student-class">
+                <option value="7A">Kelas 7A</option>
+                <option value="7B">Kelas 7B</option>
+                <option value="7C">Kelas 7C</option>
+                <option value="7D">Kelas 7D</option>
+            </select>
+        </div>
+
+        <div class="quiz-item">
+            <p>1. Dasar utama pengelompokan makhluk hidup dalam sistem klasifikasi adalah...</p>
+            <label class="radio-label"><input type="radio" name="q1" value="0"> Ukuran tubuh dan warna kulit saja</label>
+            <label class="radio-label"><input type="radio" name="q1" value="1"> Persamaan dan perbedaan ciri morfologi, anatomi, dan fisiologi</label>
+            <label class="radio-label"><input type="radio" name="q1" value="0"> Tempat tinggal dan manfaatnya bagi manusia</label>
+        </div>
+
+        <div class="quiz-item">
+            <p>2. Perbedaan mendasar antara Kingdom Monera dan Protista terletak pada...</p>
+            <label class="radio-label"><input type="radio" name="q2" value="1"> Ada tidaknya membran inti sel (Prokariotik vs Eukariotik)</label>
+            <label class="radio-label"><input type="radio" name="q2" value="0"> Kemampuan bergerak dan mencari makan</label>
+            <label class="radio-label"><input type="radio" name="q2" value="0"> Jumlah sel penyusun tubuhnya saja</label>
+        </div>
+
+        <div class="quiz-item">
+            <p>3. Tanaman lumut dan paku dikelompokkan dalam Kingdom Plantae karena memiliki persamaan ciri, yaitu...</p>
+            <label class="radio-label"><input type="radio" name="q3" value="0"> Sudah memiliki bunga dan biji sejati</label>
+            <label class="radio-label"><input type="radio" name="q3" value="1"> Eukariotik, multiseluler, memiliki dinding sel selulosa, dan berklorofil</label>
+            <label class="radio-label"><input type="radio" name="q3" value="0"> Tidak memiliki akar, batang, dan daun</label>
+        </div>
+
+        <div class="quiz-item">
+            <p>4. Urutan tingkatan takson dari yang paling tinggi (umum) ke paling rendah (khusus) adalah...</p>
+            <label class="radio-label"><input type="radio" name="q4" value="1"> Kingdom - Filum/Divisi - Kelas - Ordo - Famili - Genus - Spesies</label>
+            <label class="radio-label"><input type="radio" name="q4" value="0"> Kingdom - Kelas - Ordo - Filum - Famili - Genus - Spesies</label>
+            <label class="radio-label"><input type="radio" name="q4" value="0"> Spesies - Genus - Famili - Ordo - Kelas - Filum - Kingdom</label>
+        </div>
+
+        <button class="btn-action" onclick="submitQuiz()">Hitung Nilai & Kirim ke Google Spreadsheet</button>
+
+        <div id="quiz-result" class="feedback-banner"></div>
+
+        <!-- Tautan ke Google Dokumen dan Google Spreadsheet -->
+        <div class="workspace-links">
+            <!-- GANTI URL DI BAWAH INI DENGAN LINK GOOGLE DOCS & GOOGLE SHEETS ANDA -->
+            <a href="https://docs.google.com/document/u/0/" target="_blank" class="btn-doc">📄 Buka LKPD / Materi di Google Docs</a>
+            <a href="https://docs.google.com/spreadsheets/u/0/" target="_blank" class="btn-sheet">📊 Lihat Rekap Nilai di Google Sheets</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    // 1. Navigasi Tab
+    function openTab(tabId, btn) {
+        document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById(tabId).classList.add('active');
+        btn.classList.add('active');
+    }
+
+    // 2. Data Simulasi Klasifikasi
+    const organisms = [
+        {
+            name: "Jamur Tiram (Pleurotus ostreatus)",
+            emoji: "🍄",
+            traits: "Eukariotik, dinding sel dari zat kitin, tidak berklorofil (heterotrof saprofit), tubuh tersusun atas hifa.",
+            answer: "Fungi",
+            explanation: "Tepat! Jamur tidak berklorofil sehingga tidak masuk Plantae, melainkan masuk Kingdom Fungi."
+        },
+        {
+            name: "Bakteri Escherichia coli",
+            emoji: "🦠",
+            traits: "Uniseluler (bersel satu), mikroskopis, dan tidak memiliki membran inti sel (Prokariotik).",
+            answer: "Monera",
+            explanation: "Benar! Semua organisme prokariotik (belum punya membran inti) dikelompokkan dalam Monera."
+        },
+        {
+            name: "Tumbuhan Paku Suplir (Adiantum)",
+            emoji: "🌿",
+            traits: "Multiseluler, eukariotik, memiliki klorofil untuk fotosintesis, berkembang biak dengan spora.",
+            answer: "Plantae",
+            explanation: "Hebat! Karena memiliki klorofil dan dinding sel selulosa, paku termasuk Kingdom Plantae."
+        },
+        {
+            name: "Amoeba proteus",
+            emoji: "💧",
+            traits: "Bersel satu (uniseluler), sudah memiliki membran inti sel (Eukariotik), bergerak menggunakan kaki semu.",
+            answer: "Protista",
+            explanation: "Tepat sekali! Organisme bersel satu yang sudah eukariotik masuk ke dalam Kingdom Protista."
+        },
+        {
+            name: "Komodo (Varanus komodoensis)",
+            emoji: "🦎",
+            traits: "Multiseluler, eukariotik, tidak memiliki dinding sel maupun klorofil, bergerak aktif, heterotrof.",
+            answer: "Animalia",
+            explanation: "Benar! Hewan vertebrata seperti Komodo termasuk dalam Kingdom Animalia."
+        }
+    ];
+
+    let currentOrgIndex = 0;
+    let labScore = 0;
+
+    function loadOrganism() {
+        const org = organisms[currentOrgIndex];
+        document.getElementById('org-progress').innerText = `Organisme ${currentOrgIndex + 1} dari ${organisms.length}`;
+        document.getElementById('org-emoji').innerText = org.emoji;
+        document.getElementById('org-name').innerText = org.name;
+        document.getElementById('org-traits').innerHTML = `<strong>Ciri-ciri:</strong> ${org.traits}`;
+        document.getElementById('class-feedback').style.display = 'none';
+        document.getElementById('next-org-btn').style.display = 'none';
+    }
+
+    function checkClassification(selected) {
+        const org = organisms[currentOrgIndex];
+        const fb = document.getElementById('class-feedback');
+        fb.style.display = 'block';
+
+        if (selected === org.answer) {
+            fb.className = 'feedback-banner feedback-success';
+            fb.innerHTML = `✅ ${org.explanation}`;
+            labScore += 20;
+        } else {
+            fb.className = 'feedback-banner feedback-error';
+            fb.innerHTML = `❌ Kurang tepat. Perhatikan kembali ciri-cirinya! Jawaban yang tepat adalah <strong>${org.answer}</strong>.`;
+        }
+
+        if (currentOrgIndex < organisms.length - 1) {
+            document.getElementById('next-org-btn').style.display = 'block';
+        } else {
+            document.getElementById('next-org-btn').style.display = 'none';
+            fb.innerHTML += `<br><br>🎉 <strong>Simulasi Selesai!</strong> Silakan lanjut ke Tab <strong>3. Kuis & Kirim Hasil</strong>.`;
+        }
+    }
+
+    function nextOrganism() {
+        currentOrgIndex++;
+        loadOrganism();
+    }
+
+    // 3. Kuis & Pengiriman ke Google Sheets
+    // TEMPELKAN URL WEB APP GOOGLE APPS SCRIPT ANDA DI SINI:
+    const GOOGLE_SCRIPT_URL = ""; 
+
+    function submitQuiz() {
+        const name = document.getElementById('student-name').value.trim();
+        const kelas = document.getElementById('student-class').value;
+
+        if (!name) {
+            alert("Silakan isi Nama Lengkap terlebih dahulu!");
+            return;
+        }
+
+        let quizScore = 0;
+        for (let i = 1; i <= 4; i++) {
+            const selected = document.querySelector(`input[name="q${i}"]:checked`);
+            if (selected && selected.value === "1") {
+                quizScore += 25;
+            }
+        }
+
+        const resBox = document.getElementById('quiz-result');
+        resBox.style.display = 'block';
+        resBox.className = 'feedback-banner feedback-success';
+        resBox.innerHTML = `Halo <strong>${name} (${kelas})</strong>!<br>Skor Kuis: <strong>${quizScore}/100</strong> | Skor Lab Klasifikasi: <strong>${labScore}/100</strong>`;
+
+        // Kirim otomatis ke Google Spreadsheet jika URL sudah dipasang guru
+        if (GOOGLE_SCRIPT_URL !== "") {
+            const formData = new FormData();
+            formData.append('Nama', name);
+            formData.append('Kelas', kelas);
+            formData.append('SkorLab', labScore);
+            formData.append('SkorKuis', quizScore);
+
+            fetch(GOOGLE_SCRIPT_URL, { method: 'POST', body: formData })
+                .then(() => {
+                    resBox.innerHTML += `<br>✅ Data berhasil dikirim ke Google Spreadsheet Guru!`;
+                })
+                .catch(() => {
+                    resBox.innerHTML += `<br>⚠️ Gagal mengirim otomatis, silakan screenshot layar ini.`;
+                });
+        } else {
+            resBox.innerHTML += `<br><small>*(Catatan: Tautan otomatis Google Sheets belum diisi guru. Siswa dapat mengklik tombol hijau di bawah atau mengirim screenshot nilai)*</small>`;
+        }
+    }
+</script>
+
+</body>
+</html>
